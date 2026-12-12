@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مطعم السنديان</title>
+<meta name="theme-color" content="#3a2314">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="السنديان">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -362,7 +369,7 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accen
 .qrc .qr{width:140px;background:#fff;padding:6px;border-radius:8px}
 .qrc .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .stack-hint{font-size:13px;color:var(--muted)}
-@media(max-width:900px){.adm{grid-template-columns:1fr}.side{height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 12px;gap:8px}.side .brand{font-size:26px;padding:0 4px;flex:none}.side .brand small{display:none}.nav{display:flex;gap:4px}.nav a{white-space:nowrap;padding:6px 12px}.sfoot{display:none}.atop{position:static}.atop h1{font-size:28px}}
+@media(max-width:900px){.adm{grid-template-columns:1fr}.side{height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 12px;gap:8px}.side .brand{font-size:26px;padding:0 4px;flex:none}.side .brand small{display:none}.nav{display:flex;gap:4px;flex:none}.nav a{white-space:nowrap;padding:6px 12px;flex:none}.sfoot{display:none}.atop{position:static}.atop h1{font-size:28px}}
 /* table mode */
 .tmode{min-height:100dvh;display:grid;grid-template-columns:minmax(0,420px) minmax(0,440px);gap:48px;justify-content:center;align-items:center;padding:20px 16px}
 .tside h2{color:#fff3df;font-size:32px;margin-bottom:10px}
@@ -406,6 +413,57 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accen
 .waiting .ring .ic{width:40px;height:40px}
 .texit{display:none;text-align:center;padding:16px;font-size:14px}
 @media(max-width:900px){.tmode{display:block;padding:0}.tside{display:none}.tphone{height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}.tframe{border-radius:0}.texit{display:block}}
+/* notifications */
+.nbell{position:relative;color:#fff3df}
+.nbell b{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--wine);color:#fff;border-radius:99px;min-width:19px;height:19px;font-size:12px;line-height:19px;padding:0 5px;text-align:center}
+.nbell b[hidden]{display:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.nband{margin-top:28px;border-radius:var(--r);padding:20px 22px;display:flex;gap:18px;align-items:center;box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.nband h3{font-size:22px;color:#fff3df}
+.nband p{color:#ecdcc4;margin-top:4px}
+.nbi{width:56px;height:56px;flex:none;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgb(217 166 72/.5)}
+.nbi svg,.ni svg,.nprev svg,.nt-h svg{display:block;width:100%;height:100%}
+.nbact{margin-inline-start:auto;flex:none}
+.nst{display:inline-flex;gap:8px;align-items:center;background:rgb(0 0 0/.28);color:#fff3df;border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px}
+@media(max-width:700px){.nband{flex-wrap:wrap}.nbact{margin-inline-start:0;flex:1 1 100%}.nbact .btn{width:100%}.nst{white-space:normal}}
+.pban{position:fixed;top:10px;left:50%;z-index:95;width:min(440px,calc(100% - 20px));transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);background:rgb(32 20 11/.94);backdrop-filter:blur(10px);color:#f6ead8;border:1px solid rgb(217 166 72/.45);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 14px 40px rgb(0 0 0/.45)}
+.pban.on{transform:translate(-50%,0)}
+.pban .ni{width:42px;height:42px;flex:none;border-radius:10px;overflow:hidden}
+.pban>div{flex:1;display:grid;gap:2px}
+.pban small{color:#c9b394;font-size:12px}
+.pban b{font-size:16px}
+.pban p{font-size:14px;color:#ecdcc4}
+.pban .b-brass{justify-self:start;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.pban{transition:none}}
+.pcols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;margin-bottom:16px;align-items:start}
+@media(max-width:1100px){.pcols{grid-template-columns:1fr}}
+.cnt-in{float:left;font-style:normal;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.fld textarea{min-height:84px;resize:vertical}
+.lock{border-radius:30px;padding:26px 14px 30px;min-height:430px;max-width:330px;margin-inline:auto;background:radial-gradient(120% 70% at 50% 0,#6b4325,transparent 70%),linear-gradient(180deg,#3a2314,#170d06);color:#fff;border:6px solid #120a05;box-shadow:0 12px 30px rgb(0 0 0/.3);display:flex;flex-direction:column;gap:10px}
+.lk-time{text-align:center;font-size:56px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px}
+.lk-date{text-align:center;font-size:15px;color:#e8d9c4;margin-bottom:18px}
+.ntf{background:rgb(255 248 236/.9);color:#1d130b;border-radius:16px;padding:10px 12px;display:grid;gap:3px;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+.ntf.ghost{opacity:.55;transform:scale(.96)}
+.nt-h{display:flex;align-items:center;gap:7px;font-size:12px}
+.nt-h svg,.nt-h .gi{width:20px;height:20px;border-radius:5px;overflow:hidden;flex:none}
+.nt-h .gi{background:#5d8a4f}
+.nt-h b{font-size:12px;text-transform:uppercase;letter-spacing:.02em;color:#5b4632}
+.nt-h small{margin-inline-start:auto;color:#7b6550}
+.nt-t{font-size:15px}
+.ntf p{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.nt-a{justify-self:start;margin-top:5px;background:#e8d9c2;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:600}
+.nt-a[hidden]{display:none}
+.demo .dgrid{display:flex;gap:16px;align-items:center}
+.demo .qr{width:150px;flex:none;margin:0}
+.demo ol{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+@media(max-width:520px){.demo .dgrid{flex-direction:column;align-items:stretch}.demo .qr{margin-inline:auto}}
+.nprev{display:flex;gap:12px;align-items:center;background:var(--card2);border-radius:14px;padding:12px;margin-bottom:14px}
+.nprev svg{width:44px;height:44px;border-radius:10px;flex:none}
+.fld[hidden]{display:none}
+#pform .tpls{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media(max-width:600px){#pform .tpls{grid-template-columns:1fr 1fr}#pform .tpls button{min-height:0;padding:10px}}
+.nband.wood{background:linear-gradient(180deg,rgb(255 225 180/.05),rgb(0 0 0/.28)),var(--grain),var(--wood)}
+.ibx .btn{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -413,6 +471,7 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accen
 <div id="drawer" class="drawer"></div>
 <div id="modal" class="modal"></div>
 <div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="pbanner" class="pban" role="status"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z M9 8h6 M9 12h6 M9 16h4"/></symbol>
@@ -490,7 +549,7 @@ const UI={mcat:'all',mq:'',cmode:'delivery',cpay:'cash',cmsg:'',book:{date:'',ti
 function makeSeed(){
  seed=20261205;const now=new Date(),td=dk(now),nm=nowM();
  const s={v:3,day:td,seq:1040,unread:3,notes:[],sim:true,cart:[],coupon:'',mine:[],tcart:{},
-  settings:{name:'السنديان',phone:'0100 555 0147',address:'14 شارع النخيل، التجمع الخامس، القاهرة',hours:'يوميًا من 12 الظهر لحد 1 بالليل',vat:14,service:12,delivery:35},
+  settings:{name:'السنديان',phone:'0100 555 0147',address:'14 شارع النخيل، التجمع الخامس، القاهرة',hours:'يوميًا من 12 الظهر لحد 1 بالليل',vat:14,service:12,delivery:35,relay:true},
   cats:[{id:'start',name:'مقبلات وشوربة'},{id:'grill',name:'مشويات على الفحم'},{id:'main',name:'أطباق رئيسية'},{id:'dessert',name:'حلويات'},{id:'drink',name:'مشروبات'}],
   dishes:[],tables:[],offers:[],staff:[],att:{},hist:[],orders:[],res:[],calls:[],exp:[]};
  S=s;
@@ -570,6 +629,7 @@ function makeSeed(){
  X(14,'تغليف وتوصيل','علب وأكياس تيك أواي',7800,'نقدي');X(3,'تغليف وتوصيل','عمولة تطبيقات التوصيل',16500,'تحويل بنكي');X(19,'أخرى','زي موحد للويترز',5400,'نقدي');
  const SUP=[['لحوم وضاني، جزارة الأمانة',16000,22000],['دواجن وحمام',5000,8000],['خضار وفاكهة، سوق العبور',4000,6000],['ألبان وأجبان',3000,5000],['بقالة وتوابل',3500,6000],['فحم طبيعي وغاز',2500,4000]];
  for(let i=29;i>=1;i--){const [d,a,b]=SUP[i%SUP.length];X(i,'خامات',d,Math.round(ri(a,b)/50)*50,pick(['نقدي','نقدي','InstaPay']))}
+ s.camps=seedCamps();
  s.notes=[{ts:Date.now()-52000,msg:'طاولة 9 طلبت الحساب'},{ts:Date.now()-185000,msg:'طاولة 4 بتنادي الويتر'},{ts:Date.now()-240000,msg:`طلب جديد #${s.orders[0].no}`}];
  return s;
 }
@@ -706,6 +766,7 @@ function renderSite(){const bo=bannerOffer();
   <a class="logo" href="#" data-act="go" data-to="top">السنديان</a>
   <nav class="tnav" aria-label="أقسام الموقع"><button data-act="go" data-to="s-menu">المنيو</button><button data-act="go" data-to="s-qr">منيو الطاولة</button><button data-act="go" data-to="s-book">احجز طاولة</button><button data-act="go" data-to="s-contact">تواصل معانا</button></nav>
   <div class="tact">${S.mine.length?`<button class="btn b-ghost b-sm" data-act="track" style="color:#fff3df">${ic('clock')}<span class="lbl">طلباتي</span></button>`:''}
+   <button class="btn b-ghost b-sm b-ic nbell" data-act="inbox" aria-label="الإشعارات">${ic('bell')}<b id="nbadge" hidden></b></button>
    <button class="btn b-brass b-sm cartbtn" data-act="cart">${ic('bag')}<span class="lbl">السلة</span><b id="ccount">${cartCount()}</b></button>
    <a class="btn b-ghost b-sm" href="#login" style="color:#fff3df">${ic('out')}<span class="lbl">دخول الإدارة</span></a></div>
  </div></header>
@@ -719,7 +780,7 @@ function renderSite(){const bo=bannerOffer();
   <div class="mhead"><div><h2>المنيو</h2><p class="muted" style="margin-top:8px">الأسعار بالجنيه وشاملة العروض الشغالة النهارده. بيتضاف ${S.settings.vat}% ضريبة، و${S.settings.service}% خدمة على طلبات الصالة.</p></div>
    <label class="msearch">${ic('search')}<input id="mq" type="search" placeholder="دوّر على أكلة…" value="${esc(UI.mq)}" aria-label="بحث في المنيو"></label></div>
   <div class="cats" id="mcats">${catChips(UI.mcat,'mcat')}</div>
-  <div class="mgrid" id="mgrid">${menuGrid()}</div></div></section>
+  <div class="mgrid" id="mgrid">${menuGrid()}</div><div id="nband">${nbandHtml()}</div></div></section>
  <section class="band wood" id="s-qr"><div class="wrap qrb">
   <div><h2>امسح الكود واطلب من ترابيزتك</h2><p class="lead">على كل ترابيزة في السنديان كارت عليه QR خاص بيها. الطلب بيوصل المطبخ على طول باسم الترابيزة، والويتر بيوصله النداء على شاشة الصالة.</p>
    <div class="qsteps"><div>${ic('scan')}<p><b>امسح بكاميرا الموبايل</b><span>من غير ما تنزّل أي تطبيق</span></p></div><div>${ic('book')}<p><b>اتفرج على المنيو بالصور</b><span>بالأسعار والعروض اللي شغالة دلوقتي</span></p></div><div>${ic('bag')}<p><b>ابعت طلبك للمطبخ</b><span>وتابع حالته لحد ما يوصلك</span></p></div><div>${ic('serve')}<p><b>نادي الويتر أو اطلب الحساب</b><span>بزرار واحد في أي وقت</span></p></div></div>
@@ -734,7 +795,7 @@ function renderSite(){const bo=bannerOffer();
   <div><h4>المواعيد والتليفون</h4><p>${esc(S.settings.hours)}</p><p class="nw">${esc(S.settings.phone)}</p></div>
   <div><h4>روابط</h4><a href="#" data-act="go" data-to="s-menu">المنيو</a><a href="#" data-act="go" data-to="s-book">احجز طاولة</a><a href="#table-7">منيو الطاولة</a><a href="#login">دخول الإدارة</a></div></div>
   <div class="fine"><span>نسخة تجريبية للعرض على العميل: الأسعار والأسماء والأرقام كلها بيانات توضيحية.</span><span>© ${new Date().getFullYear()} السنديان</span></div></div></footer>`;
- fitHero();renderCart()}
+ fitHero();renderCart();updBell()}
 const MQ=matchMedia('(min-width:1280px)');function fitHero(){const s=$('.hero .scene');if(s)s.setAttribute('preserveAspectRatio',MQ.matches?'xMinYMax meet':'xMidYMax meet')}
 try{MQ.addEventListener('change',fitHero)}catch(e){}
 function catChips(on,act,dark){return [`<button class="${on==='all'?'on':''}" data-act="${act}" data-c="all">الكل</button>`,...S.cats.map(c=>`<button class="${on===c.id?'on':''}" data-act="${act}" data-c="${c.id}">${esc(c.name)}</button>`)].join('')}
@@ -835,7 +896,7 @@ function renderLogin(){app.innerHTML=`<div class="login wood"><form class="lcard
 function doLogin(){AUTH=true;try{sessionStorage.setItem('sindian-auth','1')}catch(e){}location.hash='admin';setTimeout(()=>toast('أهلاً بيك في لوحة إدارة السنديان'),300)}
 
 /* ---------- admin ---------- */
-const PAGES=[['home','لوحة التحكم','chart'],['orders','الطلبات','receipt'],['floor','الصالة والنداءات','serve'],['bookings','الحجوزات','cal'],['menu','المنيو والأسعار','book'],['offers','العروض والخصومات','tag'],['staff','الموظفين والحضور','users'],['accounts','الحسابات','wallet'],['qr','أكواد QR','qr'],['setup','إعدادات المطعم','gear']];
+const PAGES=[['home','لوحة التحكم','chart'],['orders','الطلبات','receipt'],['floor','الصالة والنداءات','serve'],['bookings','الحجوزات','cal'],['menu','المنيو والأسعار','book'],['offers','العروض والخصومات','tag'],['push','الإشعارات','bell'],['staff','الموظفين والحضور','users'],['accounts','الحسابات','wallet'],['qr','أكواد QR','qr'],['setup','إعدادات المطعم','gear']];
 let PAGE='home';
 const todayOrders=()=>S.orders.filter(o=>dk(new Date(o.ts))===today()&&o.status!=='cancel');
 const openCalls=()=>S.calls.filter(c=>c.status==='open');
@@ -848,8 +909,8 @@ function renderAdmin(p){PAGE=PAGES.some(x=>x[0]===p)?p:'home';const pg=PAGES.fin
  <div class="atools"><label class="sw sm" title="بيضيف طلبات ونداءات تجريبية كل شوية"><input type="checkbox" data-chg="sim" ${S.sim?'checked':''}>محاكاة مباشرة</label>
  <div class="bell"><button class="btn b-line b-ic" data-act="bell" aria-label="التنبيهات">${ic('bell')}</button>${S.unread?`<b>${S.unread}</b>`:''}${UI.bell?`<div class="bpop">${S.notes.length?S.notes.map(n=>`<div><span>${esc(n.msg)}</span><small class="muted nw">${tm(n.ts)}</small></div>`).join(''):'<div>مفيش تنبيهات</div>'}</div>`:''}</div>
  <div class="avatar"><i>م</i><span>مدير المطعم</span></div></div></header>
- <div class="apage" id="apage">${(P[PAGE]||P.home)()}</div></main></div>`}
-function refreshAdmin(){if(!location.hash.startsWith('#admin'))return;const y=scrollY;renderAdmin(PAGE);scrollTo(0,y)}
+ <div class="apage" id="apage">${(P[PAGE]||P.home)()}</div></main></div>`;if(PAGE==='push')draftSync()}
+function refreshAdmin(){if(!location.hash.startsWith('#admin'))return;const y=scrollY,sx=$('.side')?.scrollLeft;renderAdmin(PAGE);const sd=$('.side');if(sd&&sx)sd.scrollLeft=sx;scrollTo(0,y)}
 const kpi=(l,v,s='',cls='')=>`<div class="kpi"><span>${l}</span><b>${v}</b>${s?`<small class="${cls}">${s}</small>`:''}</div>`;
 function vbars(rows,avg){const mx=Math.max(...rows.map(r=>r.v),avg||0)*1.1||1;
  return `<div class="vb"><div class="plot">${avg?`<div class="avg" style="bottom:${(avg/mx*100).toFixed(1)}%"><span>${esc(avg.label||'')}</span></div>`:''}${rows.map(r=>`<div class="c" title="${esc(r.t)}: ${money(r.v)}"><div class="bar ${r.hi?'hi':''}" style="height:${(r.v/mx*100).toFixed(1)}%">${r.show?`<em>${num(r.v/1000)}k</em>`:''}</div></div>`).join('')}</div><div class="labs">${rows.map(r=>`<span>${esc(r.l)}</span>`).join('')}</div></div>`}
@@ -967,7 +1028,7 @@ P.setup=()=>{const s=S.settings;return `<div class="cols"><form class="card" dat
  <label class="fld"><span>ضريبة القيمة المضافة %</span><input id="s-vat" name="vat" type="number" min="0" max="30" value="${s.vat}"></label><label class="fld"><span>خدمة الصالة %</span><input id="s-svc" name="service" type="number" min="0" max="30" value="${s.service}"></label>
  <label class="fld"><span>رسوم التوصيل (ج.م)</span><input id="s-del" name="delivery" type="number" min="0" value="${s.delivery}"></label></div><button class="btn b-dark" type="submit" style="margin-top:14px">${ic('check')}حفظ</button></form>
  <div class="card"><h3 style="margin-bottom:8px">بيانات الديمو</h3><p class="sm muted" style="margin-bottom:12px">كل التعديلات بتتحفظ في المتصفح ده بس. لو عايز ترجع البيانات التجريبية زي ما كانت، اضغط هنا.</p><button class="btn b-wine" data-act="reset">${ic('trash')}رجّع البيانات التجريبية</button>
-  <h3 style="margin:20px 0 8px">الحساب</h3><p class="sm muted" style="margin-bottom:12px">مسجل دخول كـ admin (مدير المطعم).</p><button class="btn b-line" data-act="logout">${ic('out')}تسجيل خروج</button></div></div>`};
+  <h3 style="margin:20px 0 8px">الحساب</h3><p class="sm muted" style="margin-bottom:12px">مسجل دخول كـ admin (مدير المطعم).</p><button class="btn b-line" data-act="logout">${ic('out')}تسجيل خروج</button></div>${relayCard()}</div>`};
 
 /* ---------- modals ---------- */
 function dishModal(d){const e=!!d;d=d||{name:'',cat:UI.mfil!=='all'?UI.mfil:S.cats[0].id,price:'',cost:'',desc:'',tags:[],avail:true};
@@ -988,7 +1049,7 @@ function offerModal(o,isNew){const t=today();o=o||{name:'',type:'percent',scope:
  <label class="fld r-scope" id="o-tw" ${o.scope==='all'?'hidden':''}><span>اختار</span><select id="o-target" name="target" data-chg="oprev">${o.scope==='all'?'':tgt(o.scope)}</select></label>
  <label class="fld"><span>من يوم</span><input id="o-start" type="date" name="start" value="${o.start}" required></label><label class="fld"><span>لحد يوم</span><input id="o-end" type="date" name="end" value="${o.end}" required></label>
  <label class="fld r-hr"><span>ساعات العرض من (اختياري)</span><select id="o-h1" name="h1">${hopt(o.h1)}</select></label><label class="fld r-hr"><span>لحد</span><select id="o-h2" name="h2">${hopt(o.h2)}</select></label>
- <div style="grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap"><label class="sw"><input type="checkbox" name="active" ${o.active?'checked':''}>مفعّل</label><label class="sw"><input type="checkbox" name="banner" ${o.banner?'checked':''}>اعرضه كبانر فوق الموقع</label></div>
+ <div style="grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap"><label class="sw"><input type="checkbox" name="active" ${o.active?'checked':''}>مفعّل</label><label class="sw"><input type="checkbox" name="banner" ${o.banner?'checked':''}>اعرضه كبانر فوق الموقع</label><label class="sw"><input type="checkbox" name="notify" ${isNew||!o.id?'checked':''}>ابعت إشعار للعملاء المشتركين</label></div>
  <div class="card" style="grid-column:1/-1;background:var(--card2);border:0" id="o-prev"></div></form>`,
  `<button class="btn b-line" data-act="mclose">إلغاء</button><button class="btn b-dark" type="submit" form="oform">${ic('check')}${isNew?'انشر العرض':'حفظ'}</button>`);
  window.__tgt=tgt;oFormSync()}
@@ -1009,7 +1070,7 @@ function resModal(){const d=UI.bday||today();openModal('حجز جديد',`<form 
 function confirmModal(title,msg,act,id,label='حذف'){openModal(title,`<p>${msg}</p>`,`<button class="btn b-line" data-act="mclose">رجوع</button><button class="btn b-wine" data-act="${act}" data-id="${id||''}">${label}</button>`)}
 
 /* ---------- actions ---------- */
-function rerender(){const h=location.hash;if(h.startsWith('#admin'))refreshAdmin();else if(h.startsWith('#table-'))refreshTable();else if(h===''||h==='#'){const g=$('#mgrid');if(g)g.innerHTML=menuGrid();const c=$('#ccount');if(c)c.textContent=cartCount();renderCart()}}
+function rerender(){const h=location.hash;if(h.startsWith('#admin'))refreshAdmin();else if(h.startsWith('#table-'))refreshTable();else if(!h.startsWith('#login')){const g=$('#mgrid');if(g)g.innerHTML=menuGrid();const c=$('#ccount');if(c)c.textContent=cartCount();renderCart()}}
 const ACT={
  go:(b,e)=>{e.preventDefault();const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
  mcat:b=>{UI.mcat=b.dataset.c;$('#mcats').innerHTML=catChips(UI.mcat,'mcat');$('#mgrid').innerHTML=menuGrid()},
@@ -1098,7 +1159,7 @@ const FORMS={
  bulk:f=>{const sc=$('#u-scope').value,p=+$('#u-pct').value||0;let k=0;S.dishes.forEach(d=>{if(sc==='all'||d.cat===sc){d.price=Math.round(d.price*(1+p/100)/5)*5;k++}});save();closeModal();refreshAdmin();toast(`اتعدلت أسعار ${k} صنف بنسبة ${p}%`,'percent')},
  offer:f=>{const fd=new FormData(f),id=f.dataset.id,ty=fd.get('type');const v={name:fd.get('name').trim(),type:ty,value:+fd.get('value')||0,scope:ty==='coupon'?'all':fd.get('scope'),target:fd.get('target')||'',code:(fd.get('code')||'').trim().toUpperCase(),min:+fd.get('min')||0,start:fd.get('start'),end:fd.get('end'),h1:fd.get('h1')??'',h2:fd.get('h2')??'',active:!!fd.get('active'),banner:!!fd.get('banner')};
   if(v.end<v.start){toast('تاريخ النهاية قبل البداية','x');return}if(ty==='coupon'&&!v.code){toast('اكتب كود للكوبون','x');return}if(v.h1===''||v.h2===''){v.h1='';v.h2=''}
-  if(v.banner)S.offers.forEach(x=>x.banner=false);if(id)Object.assign(S.offers.find(o=>o.id===id),v);else S.offers.unshift({id:'o'+uid(),uses:0,...v});save();closeModal();refreshAdmin();toast(id?'اتحفظ العرض':`اتنشر عرض ${v.name}${v.banner?'، وظاهر كبانر في الموقع':''}`,'tag')},
+  if(v.banner)S.offers.forEach(x=>x.banner=false);let ob;if(id){ob=S.offers.find(o=>o.id===id);Object.assign(ob,v)}else{ob={id:'o'+uid(),uses:0,...v};S.offers.unshift(ob)}const nx=fd.get('notify')?notifyOffer(ob):'';save();closeModal();refreshAdmin();toast((id?'اتحفظ العرض':`اتنشر عرض ${v.name}${v.banner?'، وظاهر كبانر في الموقع':''}`)+nx,'tag')},
  emp:f=>{const fd=new FormData(f);S.staff.push({id:'e'+uid(),name:fd.get('name').trim(),role:fd.get('role'),shift:fd.get('shift'),salary:+fd.get('salary')||0,pin:fd.get('pin').trim(),off:+fd.get('off')});save();closeModal();refreshAdmin();toast(`اتضاف ${fd.get('name')}`)},
  radm:f=>{const fd=new FormData(f),t=+fd.get('table'),tb=S.tables.find(x=>x.n===t);if(booked(t,fd.get('date'),+fd.get('time'))){toast('الطاولة دي محجوزة في المعاد ده','x');return}
   S.res.push({id:uid(),code:'R-'+(1000+Math.floor(Math.random()*9000)),name:fd.get('name').trim(),phone:fd.get('phone').trim(),date:fd.get('date'),time:+fd.get('time'),guests:+fd.get('guests'),table:t,area:tb.area,status:'confirmed',notes:fd.get('notes').trim(),ts:Date.now()});UI.bday=fd.get('date');save();closeModal();refreshAdmin();toast('اتسجل الحجز')},
@@ -1111,12 +1172,158 @@ document.addEventListener('input',e=>{const id=e.target.id;if(id==='mq'){UI.mq=e
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(FORMS[f.dataset.form])FORMS[f.dataset.form](f)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').classList.contains('on'))closeModal();else if(UI.cartOpen){UI.cartOpen=false;renderCart()}}});
 
+/* ---------- customer notifications ---------- */
+const RELAY='https://ntfy.sh/';
+const fnv=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const TOPIC='sindian-'+fnv(location.host+location.pathname)+'-k7q2',EVT=TOPIC+'-ev';
+const live=()=>S.settings.relay!==false&&/^https?:$/.test(location.protocol)&&typeof EventSource==='function';
+const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEV=LS.get('sindian-dev',null)||{id:'d'+uid(),sub:false};LS.set('sindian-dev',DEV);
+const devKind=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)?'iphone':/Android/.test(navigator.userAgent)?'android':'desktop';
+const KIND={iphone:'آيفون',android:'موبايل أندرويد',desktop:'كمبيوتر'};
+const APPIC='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#3a2314"/><path d="M32 4V20" stroke="#170d06" stroke-width="2"/><path d="M14 38C15 26 23 20 32 20S49 26 50 38Z" fill="#e2ad4e"/><path d="M19 34C21 27 26 24 32 24" stroke="#fff3c8" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="32" cy="38" rx="18" ry="3.2" fill="#7d5217"/><circle cx="32" cy="41" r="4" fill="#fff4d0"/><path d="M23 44 15 60H49L41 44Z" fill="#ffd690" opacity=".22"/></svg>';
+const SEGS={all:['كل المشتركين',1284],delivery:['عملاء التوصيل',612],dine:['زوار الصالة (QR)',489],back:['ماطلبوش من 30 يوم',233]};
+const NKIND={offer:'عرض',news:'خبر',dish:'صنف جديد',remind:'تذكير'};
+const NTPL={
+ offer:()=>{const o=bannerOffer()||S.offers.find(x=>ostat(x)==='on');return o?{kind:'offer',title:o.name,body:`${offDesc(o)} لحد ${dShort(o.end)}. اطلب أونلاين أو احجز ترابيزتك.`,cta:'شوف العرض',url:o.scope==='cat'?'./#menu-'+o.target:'./#s-menu'}:{kind:'offer',title:'عرض جديد',body:'',cta:'شوف العرض',url:'./#s-menu'}},
+ happy:()=>({kind:'offer',title:'الهابي آور بدأ',body:'خصم 20% على كل المشروبات من 5 لحد 7 بالليل النهارده.',cta:'شوف المشروبات',url:'./#menu-drink'}),
+ dish:()=>({kind:'dish',title:'صنف جديد في المنيو',body:'جرّب ستيك ريب آي على الفحم، 350 جم مع بطاطس مهروسة وصوص مشروم.',cta:'اطلبه دلوقتي',url:'./#menu-grill'}),
+ ny:()=>({kind:'remind',title:'احجز ليلة رأس السنة',body:'الأماكن محدودة. احجز ترابيزتك دلوقتي وخد خصم 15% على الفاتورة.',cta:'احجز دلوقتي',url:'./#s-book'}),
+ news:()=>({kind:'news',title:'التراس رجع يفتح',body:'قعدة التراس رجعت بالدفايات. مستنيينكم من 12 الظهر.',cta:'احجز ترابيزة',url:'./#s-book'}),
+ coupon:()=>({kind:'offer',title:'هدية ليك: كود WELCOME10',body:'خصم 10% على أول طلب أونلاين من 300 ج.م. اكتب الكود في السلة.',cta:'اطلب دلوقتي',url:'./#s-menu'})};
+const NTPLN={offer:'العرض الشغال دلوقتي',happy:'الهابي آور',dish:'صنف جديد',ny:'حجز رأس السنة',news:'خبر للعملاء',coupon:'كود خصم'};
+const nUrls=()=>[['./#s-menu','المنيو'],...S.cats.map(c=>['./#menu-'+c.id,'قسم '+c.name]),['./#s-book','صفحة الحجز'],['./#s-qr','منيو الطاولة']];
+const localDT=d=>`${dk(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const DEVS={};const seen=new Set();let swReg=null,es=null,esMode=null,banT=null;
+let BC=null;try{BC=new BroadcastChannel('sindian-push')}catch(e){}
+const nperm=()=>'Notification' in window?Notification.permission:'none';
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function swInit(){if(swReg)return Promise.resolve(swReg);if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return Promise.resolve(null);return navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>null)}
+async function swReady(){const r=await swInit();if(!r||r.active)return r;return Promise.race([navigator.serviceWorker.ready,new Promise(res=>setTimeout(()=>res(null),5000))])}
+function relayPub(topic,obj){if(!live())return Promise.resolve(false);return fetch(RELAY+topic,{method:'POST',body:JSON.stringify(obj)}).then(r=>r.ok).catch(()=>false)}
+function relayConnect(){const want=!live()?null:location.hash.startsWith('#admin')?(AUTH?'admin':null):DEV.sub?'cust':null;if(want===esMode)return;if(es){es.close();es=null}esMode=want;if(!want)return;
+ try{es=new EventSource(RELAY+(want==='admin'?EVT+'/sse?since=10m':TOPIC+'/sse'));es.onmessage=ev=>{try{const d=JSON.parse(ev.data);if(d.event&&d.event!=='message')return;const x=JSON.parse(d.message);const t=(d.time||0)*1000||Date.now();if(want==='admin')onEvt(x,t);else receive(x)}catch(e){}}}catch(e){es=null}}
+function evt(e){e={...e,dev:DEV.id,kind:devKind()};try{BC&&BC.postMessage({t:'ev',e})}catch(_){}relayPub(EVT,e)}
+function inbox(){return LS.get('sindian-inbox',[])}
+function addInbox(m){const b=inbox();if(b.some(x=>x.id===m.id))return;b.unshift({id:m.id,title:m.title,body:m.body,cta:m.cta,url:m.url,ts:m.ts||Date.now(),read:false});LS.set('sindian-inbox',b.slice(0,30))}
+function updBell(){const n=inbox().filter(x=>!x.read).length;const b=$('#nbadge');if(b){b.textContent=n;b.hidden=!n}}
+async function showSys(m){if(nperm()!=='granted')return false;const opt={body:m.body,icon:'icon-192.png',badge:'icon-192.png',tag:m.id,dir:'rtl',lang:'ar',data:{url:m.url||'./',id:m.id,dev:DEV.id,kind:devKind(),ev:live()?RELAY+EVT:''}};if(m.cta)opt.actions=[{action:'open',title:m.cta}];
+ try{const r=await swReady();if(r){await r.showNotification(m.title,opt);return true}}catch(e){}
+ try{const{actions,...o}=opt;const n=new Notification(m.title,o);n.onclick=()=>{window.focus();openMsg(m)};return true}catch(e){return false}}
+function showBanner(m){const b=$('#pbanner');if(!b)return;b.innerHTML=`<span class="ni">${APPIC}</span><div><small>السنديان · دلوقتي</small><b>${esc(m.title)}</b><p>${esc(m.body)}</p>${m.cta?`<button class="btn b-brass b-sm" data-act="nopen">${esc(m.cta)}</button>`:''}</div><button class="btn b-ghost b-ic b-sm" data-act="nclose" aria-label="إغلاق" style="color:#f6ead8">${ic('x')}</button>`;b._m=m;b.classList.add('on');clearTimeout(banT);banT=setTimeout(()=>b.classList.remove('on'),9000)}
+function receive(m){if(!m||!m.id||!m.title||seen.has(m.id))return;seen.add(m.id);if(!DEV.sub)return;addInbox(m);if(location.hash.startsWith('#admin'))return;showBanner(m);showSys(m);updBell();evt({k:'seen',id:m.id})}
+function openMsg(m){const b=inbox();const x=b.find(y=>y.id===m.id);if(x){x.read=true;LS.set('sindian-inbox',b)}evt({k:'open',id:m.id});$('#pbanner').classList.remove('on');closeModal();updBell();
+ let u;try{u=new URL(m.url||'./',location.href)}catch(e){return}if(u.origin===location.origin&&u.pathname===location.pathname){if(location.hash===u.hash)route();else location.hash=u.hash}else location.href=u.href}
+function onEvt(e,t){if(!e||!e.dev)return;const old=DEVS[e.dev];const last=Math.max(t||Date.now(),old?old.last:0);DEVS[e.dev]={kind:e.kind||(old&&old.kind)||'desktop',last};
+ if((e.k==='seen'||e.k==='open')&&e.id){const c=S.camps.find(x=>x.id===e.id);if(c&&!c.sample){c.dlv=c.dlv||[];c.opn=c.opn||[];let ch=false;if(!c.dlv.includes(e.dev)){c.dlv.push(e.dev);ch=true}if(e.k==='open'&&!c.opn.includes(e.dev)){c.opn.push(e.dev);ch=true}if(ch)save()}}
+ if(e.k==='hi'&&!old&&Date.now()-last<60000&&e.dev!==DEV.id)toast(`${KIND[e.kind]||'جهاز'} جديد اشترك في الإشعارات`,'bell');
+ updPushLive()}
+const onlineDevs=()=>Object.entries(DEVS).filter(([,d])=>Date.now()-d.last<150000).map(([id,d])=>({id,...d}));
+function deliver(m){seen.add(m.id);try{BC&&BC.postMessage({t:'push',m})}catch(_){}relayPub(TOPIC,m);if(DEV.sub){addInbox(m);showSys(m)}}
+function mkMsg(d){return{id:'n'+Date.now().toString(36)+uid(),title:d.title.trim(),body:d.body.trim(),cta:(d.cta||'').trim(),url:d.url||'./',kind:d.kind||'news',ts:Date.now()}}
+function launch(m,seg){deliver(m);S.camps.unshift({...m,status:'sent',seg,dlv:DEV.sub?[DEV.id]:[],opn:[]});save()}
+function runSched(){if(!S.camps)return;let ch=false;for(const c of S.camps){if(c.status==='scheduled'&&new Date(c.at).getTime()<=Date.now()){c.status='sent';c.ts=Date.now();c.dlv=DEV.sub?[DEV.id]:[];c.opn=[];deliver(c);ch=true;toast(`اتبعت الإشعار المجدول: ${c.title}`,'bell')}}if(ch){save();updPushLive()}}
+function seedCamps(){const D=n=>Date.now()-n*864e5;return[
+ {id:'c1',title:'بلاك فرايداي بدأ',body:'خصم 30% على كل المشويات على الفحم لحد الخميس.',cta:'شوف العرض',url:'./#menu-grill',kind:'offer',seg:'all',status:'sent',ts:D(3)-5e6,sample:true,n:1240,d:1198,o:287},
+ {id:'c2',title:'الهابي آور النهارده',body:'خصم 20% على كل المشروبات من 5 لحد 7 بالليل.',cta:'شوف المشروبات',url:'./#menu-drink',kind:'offer',seg:'all',status:'sent',ts:D(5)-2e6,sample:true,n:1201,d:1163,o:174},
+ {id:'c3',title:'صنف جديد: ستيك ريب آي',body:'ريب آي 350 جم على الفحم مع بطاطس مهروسة.',cta:'اطلبه دلوقتي',url:'./#menu-grill',kind:'dish',seg:'all',status:'sent',ts:D(9)-7e6,sample:true,n:1150,d:1120,o:236},
+ {id:'c4',title:'هدية ليك: كود WELCOME10',body:'خصم 10% على أول طلب أونلاين من 300 ج.م.',cta:'اطلب دلوقتي',url:'./#s-menu',kind:'offer',seg:'delivery',status:'sent',ts:D(14)-3e6,sample:true,n:580,d:566,o:141}]}
+function notifyOffer(o){const st=ostat(o);const m=mkMsg({kind:'offer',title:o.name,body:`${offDesc(o)} لحد ${dShort(o.end)}.`,cta:o.type==='coupon'?'استخدم الكود':'شوف العرض',url:o.scope==='cat'?'./#menu-'+o.target:'./#s-menu'});
+ if(st==='on'){launch(m,'all');return '، واتبعت إشعار للعملاء'}
+ if(st==='soon'){S.camps.unshift({...m,seg:'all',status:'scheduled',at:o.start+'T12:00',dlv:[],opn:[]});return `، والإشعار متجدول يوم ${dShort(o.start)} الساعة 12 الظهر`}
+ return ''}
+function nStatus(){const p=nperm();if(!DEV.sub)return['الإشعارات مش مفعّلة على الجهاز ده','c-warn'];if(p==='granted')return['الإشعارات شغالة على الجهاز ده','c-ok'];if(p==='denied')return['المتصفح مانع الإشعارات، العروض بتظهر جوه الموقع بس','c-warn'];if(p==='none')return[devKind()==='iphone'&&!standalone()?'شغالة جوه الموقع. ضيف الموقع للشاشة الرئيسية عشان توصلك كإشعار':'شغالة جوه الموقع بس','c-brass'];return['محتاج توافق على الإشعارات من المتصفح','c-warn']}
+async function subscribe(){let p=nperm();if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}if(p!=='none')await swInit();
+ DEV.sub=true;LS.set('sindian-dev',DEV);relayConnect();evt({k:'hi'});
+ if(p==='granted'){showSys({id:'welcome-'+DEV.id,title:'الإشعارات اتفعّلت',body:'هيوصلك من السنديان العروض والأخبار الجديدة أول بأول.',url:'./'});toast('الإشعارات اتفعّلت على الجهاز ده','bell')}
+ else if(p==='denied')toast('المتصفح مانع الإشعارات. العروض هتظهر لك جوه الموقع، وتقدر تفعّلها من إعدادات المتصفح','bell');
+ else toast(devKind()==='iphone'&&!standalone()?'اتفعّلت جوه الموقع. عشان توصلك كإشعار ضيف الموقع للشاشة الرئيسية وافتحه منها':'اتفعّلت التنبيهات جوه الموقع','bell')}
+function nbandHtml(){const st=nStatus();return `<div class="nband wood"><span class="nbi">${APPIC}</span><div><h3>خليك أول من يعرف العروض</h3><p>فعّل الإشعارات ويوصلك بلاك فرايداي، الهابي آور، والأصناف الجديدة على موبايلك أول بأول.</p></div><div class="nbact">${DEV.sub?`<span class="nst"><i class="dot"></i>${st[0]}</span>`:`<button class="btn b-brass" data-act="nsub">${ic('bell')}فعّل الإشعارات</button>`}</div></div>`}
+function refreshNband(){const n=$('#nband');if(n)n.innerHTML=nbandHtml()}
+function inboxModal(){const b=inbox(),st=nStatus();
+ openModal('الإشعارات',`<div class="card" style="display:grid;gap:10px;background:var(--card2);border:0"><span class="chip ${st[1]}" style="justify-self:start;white-space:normal">${ic('bell')}${st[0]}</span>${DEV.sub?`<button class="btn b-line b-sm" data-act="nunsub" style="justify-self:start">إيقاف الإشعارات</button>`:`<p class="sm">فعّل الإشعارات عشان توصلك العروض والأخبار أول بأول.</p><button class="btn b-brass" data-act="nsub" data-from="inbox" style="justify-self:start">${ic('bell')}فعّل الإشعارات</button>`}</div>
+ ${b.length?`<div class="list ibx">${b.map(m=>`<div class="li" style="align-items:flex-start;flex-wrap:nowrap"><div class="who"><b>${m.read?'':'<i class="dot" style="background:var(--wine)"></i> '}${esc(m.title)}</b><small style="font-size:14px;color:var(--ink)">${esc(m.body)}</small><small>${ago(m.ts)}</small></div>${m.cta?`<button class="btn b-line b-sm" data-act="nitem" data-id="${esc(m.id)}">${esc(m.cta)}</button>`:''}</div>`).join('')}</div>`:'<p class="muted">مفيش رسائل لسه. أول ما المطعم يبعت عرض هيظهر هنا.</p>'}`);
+ b.forEach(m=>m.read=true);LS.set('sindian-inbox',b);updBell()}
+function notifyModal(){if(DEV.sub)return inboxModal();const o=bannerOffer();
+ openModal('خليك أول من يعرف العروض',`<div class="nprev">${APPIC}<div><b>السنديان</b><p class="sm">${esc(o?`${o.name}: ${offDesc(o)}`:'عرض جديد في المنيو')}</p></div></div><p>فعّل الإشعارات ويوصلك من السنديان العروض الجديدة والهابي آور والأصناف الجديدة على موبايلك.</p>${devKind()==='iphone'&&!standalone()?'<p class="sm muted">على الآيفون: اضغط زرار المشاركة ثم "إضافة إلى الشاشة الرئيسية"، وافتح الموقع من الأيقونة عشان الإشعار يوصلك برة الموقع.</p>':''}`,
+ `<button class="btn b-line" data-act="mclose">مش دلوقتي</button><button class="btn b-brass" data-act="nsub">${ic('bell')}فعّل الإشعارات</button>`)}
+function pushKpis(){const on=onlineDevs().length,sent=S.camps.filter(c=>c.status==='sent'),smp=sent.filter(c=>c.sample),or=smp.length?sum(smp,c=>c.o/c.d)/smp.length*100:0;
+ return kpi('مشتركين في الإشعارات',num(SEGS.all[1]+on),'رقم تجريبي + الأجهزة المتصلة')+kpi('أجهزة متصلة دلوقتي',on,live()?'بتستقبل الإشعار حالًا':'محتاج الموقع على https')+kpi('رسائل آخر 30 يوم',sent.filter(c=>c.ts>Date.now()-30*864e5).length)+kpi('متوسط نسبة الفتح',or.toFixed(1)+'%','من الرسائل السابقة')}
+function devList(){if(!live())return '<p class="muted sm">التوصيل للأجهزة التانية بيشتغل لما الموقع يكون مرفوع على https، زي GitHub Pages. الإرسال التجريبي لجهازك شغال عادي.</p>';
+ const L=onlineDevs().sort((a,b)=>b.last-a.last);return L.length?L.map(d=>`<div class="li"><div class="who"><b><i class="dot"></i> ${KIND[d.kind]||'جهاز'}${d.id===DEV.id?' (الجهاز ده)':''}</b><small>آخر ظهور <span data-ago="${d.last}">${ago(d.last)}</span></small></div><span class="chip c-ok">متصل</span></div>`).join(''):'<p class="muted sm">لسه مفيش أجهزة متصلة. امسح الكود اللي جنب ده بموبايل العميل وفعّل الإشعارات.</p>'}
+function histRows(){const when=c=>{const t=c.status==='scheduled'?new Date(c.at).getTime():c.ts;return dShort(dk(new Date(t)))+' '+tm(t)};
+ return `<thead><tr><th>الرسالة</th><th>الجمهور</th><th>الوقت</th><th>الحالة</th><th>وصلت</th><th>اتفتحت</th><th></th></tr></thead><tbody>${S.camps.map(c=>`<tr><td><b>${esc(c.title)}</b><div class="sm muted">${esc(c.body)}</div></td><td class="nw">${SEGS[c.seg]?SEGS[c.seg][0]:''}</td><td class="nw">${when(c)}</td>
+ <td>${c.status==='scheduled'?'<span class="chip c-brass">مجدولة</span>':c.status==='cancel'?'<span class="chip c-bad">اتلغت</span>':'<span class="chip c-ok">اتبعتت</span>'}</td>
+ <td class="n">${c.sample?`${num(c.d)} <span class="muted sm">من ${num(c.n)}</span>`:c.status==='sent'?`${(c.dlv||[]).length} جهاز`:'—'}</td><td class="n">${c.sample?`${num(c.o)} <span class="muted sm">(${(c.o/c.d*100).toFixed(0)}%)</span>`:c.status==='sent'?(c.opn||[]).length:'—'}</td>
+ <td><span style="display:flex;gap:4px">${c.status==='scheduled'?`<button class="btn b-line b-sm" data-act="ncancel" data-id="${c.id}">إلغاء</button>`:''}<button class="btn b-line b-sm" data-act="nre" data-id="${c.id}">استخدمها تاني</button></span></td></tr>`).join('')}</tbody>`}
+const reachLine=()=>{const d=UI.draft,on=onlineDevs().length;return `هتوصل لـ ${num(SEGS[d.seg][1])} مشترك (رقم تجريبي)${live()?`، ومنهم ${on} جهاز متصل دلوقتي هيستقبلها حالًا`:''}.`};
+function updPushLive(){if(PAGE!=='push'||!location.hash.startsWith('#admin-push'))return;const k=$('#pkpi');if(k)k.innerHTML=pushKpis();const d=$('#pdevs');if(d)d.innerHTML=devList();const c=$('#pdevc');if(c)c.textContent=onlineDevs().length;const h=$('#phist');if(h)h.innerHTML=histRows();const r=$('#n-reach');if(r)r.textContent=reachLine()}
+function lockPreview(){const d=UI.draft;return `<div class="lock" aria-label="معاينة الإشعار"><div class="lk-time">${hm(nowM()).split(' ')[0]}</div><div class="lk-date">${dLab(today())}</div>
+ <div class="ntf"><div class="nt-h">${APPIC}<b>السنديان</b><small>دلوقتي</small></div><b class="nt-t" id="pv-t"></b><p id="pv-b"></p><span class="nt-a" id="pv-a"></span></div>
+ <div class="ntf ghost"><div class="nt-h"><span class="gi"></span><b>الرسائل</b><small>من 12 د</small></div><p>رسالة جديدة</p></div></div>`}
+function draftSync(){const d=UI.draft,t=$('#pv-t');if(!t)return;t.textContent=d.title||'عنوان الإشعار';$('#pv-b').textContent=d.body||'نص الرسالة هيظهر هنا';const a=$('#pv-a');a.textContent=d.cta;a.hidden=!d.cta;
+ $('#n-tc').textContent=`${(d.title||'').length}/60`;$('#n-bc').textContent=`${(d.body||'').length}/160`;$('#n-atw').hidden=d.when!=='later';$('#n-go').textContent=d.when==='later'?'جدول الإرسال':'ابعت لكل المشتركين';$('#n-reach').textContent=reachLine()}
+P.push=()=>{if(!UI.draft)UI.draft={...NTPL.offer(),seg:'all',when:'now',at:localDT(new Date(Date.now()+36e5))};const d=UI.draft;
+ return `<div class="kpis" id="pkpi">${pushKpis()}</div>
+ <div class="pcols"><form class="card" data-form="push" id="pform"><div class="ph"><h3>رسالة جديدة للعملاء</h3><span class="sm muted">بتوصل كإشعار على موبايل العميل</span></div>
+  <div class="tpls" style="margin-bottom:16px">${Object.keys(NTPL).map(k=>`<button type="button" data-act="ntpl" data-k="${k}"><b>${NTPLN[k]}</b><small>${esc(NTPL[k]().title)}</small></button>`).join('')}</div>
+  <div class="g2">
+   <label class="fld"><span>نوع الرسالة</span><select id="n-kind" data-nd="kind">${Object.entries(NKIND).map(([k,v])=>`<option value="${k}" ${d.kind===k?'selected':''}>${v}</option>`).join('')}</select></label>
+   <label class="fld"><span>الجمهور</span><select id="n-seg" data-nd="seg">${Object.entries(SEGS).map(([k,[l,n]])=>`<option value="${k}" ${d.seg===k?'selected':''}>${l} (${num(n)})</option>`).join('')}</select></label>
+   <label class="fld" style="grid-column:1/-1"><span>العنوان<em class="cnt-in" id="n-tc"></em></span><input id="n-title" data-nd="title" maxlength="60" required value="${esc(d.title)}"></label>
+   <label class="fld" style="grid-column:1/-1"><span>النص<em class="cnt-in" id="n-bc"></em></span><textarea id="n-body" data-nd="body" maxlength="160" required>${esc(d.body)}</textarea></label>
+   <label class="fld"><span>زرار في الإشعار (اختياري)</span><input id="n-cta" data-nd="cta" maxlength="24" value="${esc(d.cta)}"></label>
+   <label class="fld"><span>لما العميل يضغط يفتح</span><select id="n-url" data-nd="url">${nUrls().map(([u,l])=>`<option value="${u}" ${d.url===u?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+   <div class="fld" style="grid-column:1/-1"><span>التوقيت</span><div class="seg"><label><input type="radio" name="nwhen" value="now" data-nd="when" ${d.when!=='later'?'checked':''}>ابعت دلوقتي</label><label><input type="radio" name="nwhen" value="later" data-nd="when" ${d.when==='later'?'checked':''}>جدولة لميعاد</label></div></div>
+   <label class="fld" id="n-atw" style="grid-column:1/-1"><span>ميعاد الإرسال</span><input id="n-at" type="datetime-local" data-nd="at" value="${d.at}"></label></div>
+  <p class="sm muted" id="n-reach" style="margin:14px 0"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn b-line" data-act="ntest">${ic('phone')}ابعت تجربة لجهازي</button><button type="submit" class="btn b-brass">${ic('bell')}<span id="n-go"></span></button></div></form>
+ <div class="card"><h3 style="margin-bottom:14px">شكل الإشعار على الموبايل</h3>${lockPreview()}</div></div>
+ <div class="cols"><div class="card"><div class="ph"><h3>الأجهزة المتصلة دلوقتي</h3><span class="chip c-ok" id="pdevc">${onlineDevs().length}</span></div><div class="list" id="pdevs">${devList()}</div></div>
+ <div class="card demo"><h3 style="margin-bottom:12px">جرّبها قدام العميل</h3><div class="dgrid"><div class="qr">${qrSvg((SITE_URL||'https://sindian.demo/')+'#notify')}</div><ol>
+  <li>العميل يمسح الكود ده بموبايله، هيفتح الموقع ويطلب منه يفعّل الإشعارات.</li><li>موبايله هيظهر في "الأجهزة المتصلة" خلال ثواني.</li><li>اختار قالب أو اكتب رسالتك واضغط "ابعت لكل المشتركين"، والإشعار يوصل موبايله.</li></ol></div>
+  <p class="sm muted" style="margin-top:12px">خلي الموقع مفتوح على الموبايل وقت التجربة. على الآيفون لازم يضيف الموقع للشاشة الرئيسية الأول (مشاركة ثم "إضافة إلى الشاشة الرئيسية") ويفتحه منها، وده محتاج iOS 16.4 أو أحدث. غير كده الرسالة هتظهر جوه الموقع بس.</p></div></div>
+ <div class="card"><div class="ph"><h3>الرسائل اللي اتبعتت</h3><span class="sm muted">أرقام الرسائل القديمة تجريبية، والجديدة بتعد الأجهزة الحقيقية</span></div><div class="scroll"><table class="tbl" id="phist">${histRows()}</table></div></div>`};
+const relayCard=()=>`<div class="card"><h3 style="margin-bottom:8px">إشعارات العملاء</h3><p class="sm muted" style="margin-bottom:12px">في النسخة التجريبية الإشعار بيوصل للأجهزة التانية عن طريق خدمة ntfy.sh المجانية، وده بيشتغل طول ما الموقع مفتوح على موبايل العميل. في النسخة النهائية بيتربط بـ Firebase أو OneSignal عشان يوصل حتى والموقع مقفول.</p><label class="sw"><input type="checkbox" data-chg="relay" ${S.settings.relay!==false?'checked':''}>توصيل الإشعارات للأجهزة التانية</label><p class="sm muted" style="margin-top:8px">القناة: <span dir="ltr">${TOPIC}</span></p></div>`;
+Object.assign(ACT,{
+ inbox:()=>inboxModal(),
+ nsub:async b=>{const fr=b.dataset.from;b.disabled=true;await subscribe();closeModal();if(fr==='inbox')inboxModal();refreshNband()},
+ nunsub:()=>{DEV.sub=false;LS.set('sindian-dev',DEV);relayConnect();toast('الإشعارات اتقفلت على الجهاز ده','bell');inboxModal();refreshNband()},
+ nopen:()=>{const m=$('#pbanner')._m;if(m)openMsg(m)},
+ nitem:b=>{const m=inbox().find(x=>x.id===b.dataset.id);if(m)openMsg(m)},
+ nclose:()=>$('#pbanner').classList.remove('on'),
+ ntpl:b=>{Object.assign(UI.draft,NTPL[b.dataset.k]());refreshAdmin()},
+ ntest:async()=>{const d=UI.draft;if(!d.title.trim()||!d.body.trim())return toast('اكتب العنوان والنص الأول','x');const m=mkMsg(d);let p=nperm();if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}if(p!=='none')await swInit();const ok=p==='granted'&&await showSys(m);if(!ok)showBanner(m);
+  toast(ok?'وصلت تجربة على الجهاز ده':p==='denied'?'المتصفح مانع الإشعارات، فظهرت كمعاينة جوه الصفحة':'المتصفح ده مش بيدعم الإشعارات، فظهرت كمعاينة جوه الصفحة','bell')},
+ nre:b=>{const c=S.camps.find(x=>x.id===b.dataset.id);if(!c)return;Object.assign(UI.draft,{kind:c.kind,title:c.title,body:c.body,cta:c.cta||'',url:c.url,seg:c.seg||'all',when:'now'});refreshAdmin();scrollTo({top:0,behavior:'smooth'})},
+ ncancel:b=>{const c=S.camps.find(x=>x.id===b.dataset.id);if(c){c.status='cancel';save();updPushLive();toast('اتلغى الإرسال المجدول')}}});
+CHG.relay=el=>{S.settings.relay=el.checked;save();relayConnect();toast(el.checked?'التوصيل للأجهزة التانية شغال':'التوصيل للأجهزة التانية اتقفل','bell')};
+FORMS.push=()=>{const d=UI.draft;if(!d.title.trim()||!d.body.trim())return toast('اكتب العنوان والنص الأول','x');const m=mkMsg(d);
+ if(d.when==='later'){const at=new Date(d.at).getTime();if(!d.at||!(at>Date.now()))return toast('اختار ميعاد في المستقبل','x');S.camps.unshift({...m,seg:d.seg,status:'scheduled',at:d.at,dlv:[],opn:[]});save();updPushLive();return toast(`الإشعار اتجدول ${dShort(dk(new Date(at)))} الساعة ${tm(at)}`,'clock')}
+ launch(m,d.seg);updPushLive();toast(`اتبعت لـ ${num(SEGS[d.seg][1])} مشترك${live()?` و${onlineDevs().length} جهاز متصل`:''}`,'bell')};
+const ndSet=el=>{if(!UI.draft||(el.type==='radio'&&!el.checked))return;UI.draft[el.dataset.nd]=el.value;draftSync()};
+document.addEventListener('input',e=>{const el=e.target.closest('[data-nd]');if(el)ndSet(el)});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-nd]');if(el)ndSet(el)});
+if(BC)BC.onmessage=ev=>{const x=ev.data||{};if(x.t==='push')receive(x.m);else if(x.t==='ev'&&location.hash.startsWith('#admin'))onEvt(x.e,Date.now())};
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',ev=>{const x=ev.data||{};if(x.t==='open'){const m=inbox().find(y=>y.id===x.id)||{id:x.id,url:x.url};openMsg(m)}});
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const n=JSON.parse(e.newValue);if(n&&n.v===3){S=n;if(!S.camps)S.camps=seedCamps();const busy=$('#modal').classList.contains('on')||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName);if(!busy)rerender()}}catch(_){}}
+ else if(e.key==='sindian-inbox')updBell();else if(e.key==='sindian-dev'){DEV.sub=LS.get('sindian-dev',DEV).sub;relayConnect();refreshNband()}});
+setInterval(()=>{if(DEV.sub&&!location.hash.startsWith('#admin'))evt({k:'hi'})},60000);
+setInterval(()=>{if(location.hash.startsWith('#admin'))runSched()},10000);
+
 /* ---------- routing + live ---------- */
-function route(){closeModal();UI.bell=false;const h=location.hash.slice(1);
+function route(){closeModal();UI.bell=false;const h=location.hash.slice(1);setTimeout(relayConnect,0);
  if(h.startsWith('table-')){UI.cartOpen=false;renderCart();return renderTable(+h.slice(6))}
  if(h==='login'){UI.cartOpen=false;renderCart();return renderLogin()}
- if(h==='admin'||h.startsWith('admin-')){UI.cartOpen=false;renderCart();if(!AUTH){location.hash='login';return}scrollTo(0,0);return renderAdmin(h==='admin'?'home':h.slice(6))}
- renderSite();scrollTo(0,0)}
+ if(h==='admin'||h.startsWith('admin-')){UI.cartOpen=false;renderCart();if(!AUTH){location.hash='login';return}scrollTo(0,0);renderAdmin(h==='admin'?'home':h.slice(6));const na=$('.nav a.on'),sd=$('.side');if(na&&sd&&sd.scrollWidth>sd.clientWidth)na.scrollIntoView({block:'nearest',inline:'center'});return}
+ let go=null,after=null;
+ if(h.startsWith('menu-')&&S.cats.some(c=>c.id===h.slice(5))){UI.mcat=h.slice(5);go='s-menu'}
+ else if(['s-menu','s-book','s-qr','s-contact'].includes(h))go=h;
+ else if(h==='notify')after=notifyModal;else if(h==='inbox')after=inboxModal;
+ renderSite();
+ if(go||after)history.replaceState(null,'',location.pathname+location.search);
+ const t=go&&document.getElementById(go);if(t)t.scrollIntoView();else scrollTo(0,0);
+ if(after)after()}
 function tick(){document.querySelectorAll('[data-since]').forEach(el=>el.textContent=mmss(+el.dataset.since));document.querySelectorAll('[data-ago]').forEach(el=>el.textContent=ago(+el.dataset.ago));const c=$('#clock');if(c)c.textContent=hm(nowM());const k=$('#kclock');if(k)k.textContent=hm(nowM())}
 function simulate(){if(!S.sim||!location.hash.startsWith('#admin'))return;const r=Math.random();seed=Date.now()%2147483646+1;
  if(r<.5){const n=ri(1,14),lines=[];for(let j=0,k=ri(1,3);j<k;j++){const d=pick(S.dishes.filter(x=>x.avail));if(!lines.find(l=>l.id===d.id))lines.push({id:d.id,qty:ri(1,2)})}const o=placeOrder({lines,src:'table',table:n,pay:pick(['cash','card','wallet'])});toast(`طلب جديد من طاولة ${n} · ${money(o.total)}`,'receipt')}
@@ -1124,7 +1331,8 @@ function simulate(){if(!S.sim||!location.hash.startsWith('#admin'))return;const 
  else{const lines=[{id:pick(S.dishes.filter(x=>x.avail)).id,qty:ri(1,3)}];const o=placeOrder({lines,src:'delivery',customer:pick(['شادي','ملك','زياد','جنى'])+' '+pick(['محمود','سمير','جلال']),phone:`0100 555 ${ri(1000,9999)}`,address:'التجمع الخامس',pay:pick(['cash','card','wallet'])});toast(`طلب توصيل جديد #${o.no} · ${money(o.total)}`,'truck')}
  save();const busy=$('#modal').classList.contains('on')||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName);if(!busy&&['home','orders','floor'].includes(PAGE))refreshAdmin()}
 try{AUTH=sessionStorage.getItem('sindian-auth')==='1'}catch(e){}
-S=load();save();
+S=load();if(!S.camps)S.camps=seedCamps();if(S.settings.relay==null)S.settings.relay=true;save();
+if(DEV.sub){swInit();setTimeout(()=>evt({k:'hi'}),800)}
 window.addEventListener('hashchange',route);
 route();
 setInterval(tick,1000);
